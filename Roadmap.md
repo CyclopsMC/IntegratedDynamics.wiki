@@ -1,41 +1,33 @@
-# 0.3.0
-Major:
-* **Gameplay features**: crafting mechanics
-* Clean up *IgnoredBlock*, write custom blockstate (for partstates) system.
-* JEI integration
-* Restructure aspects in parts (ex: item transport-related readers, …)
-* Mod interactions
- * OpenComputers
-  * Add FileSystem for read-only ID-network
- * Charset
-  * Implement IShifter into a new writer (ItemStack / boolean)
- * EvilCraft (is-machine-working registry) (using forge capability system)
-* Player-target-Readers/writers
-* Writer: right/left click a block using a tool
-* Effects writer:
- * Notes (from noteblock)
- * Particle effects
- * Sound effect/music (by string, also retrievable from things like entities)
-* World reader:
- * Right/left-click on target (Add storage capabilities for aspects inside parts?)
- * Aspect for checking if a player is looking at the part? (if possible efficiently)
-
-Minor:
-* Operators:
- * Entity: get mounted entity
- * Read item frame (itemstack + rotation) / armor stand information from an entity object
-* Insert Labeller into logic programmer for immediate naming of vars
-* On-the-fly constant var creation
-* Deep copy of variables
-* Fancy itemstack rendering in display
-* Implement RF api into energy system
-
 # 0.4.0
 * Functional logic (operator value types, currying, reduce, ...)
+* Infobook
 * Wireless features
-* Datastore system (db-like operations) (let player build abstraction layer above varstore) (details are a secret for now :) )
+* TCon drying basin recipe for drying menril
 * Advanced Logic Programmer: (maybe in a later version? or addon mod?)
  * Immediataly use variables from current network + automatically put variables in store
  * Easy chaining of operators
+* Datastore system (db-like operations) (let player build abstraction layer above varstore) (details are a secret for now :) )
+* New (API) capability to expose a simple map valuetype->value that is detected by readers? (for more simple external mod integration, no need for aspect builders)
+* extend blockstatemodel system to partstate model system (no need for fake blocks anymore) (with custom state mapper, like MCMP)
+- new aspects
+    - world writer
+        - right/left click a block using a tool (with an inventory, somehow make inv manageable?)
+    - creative writer (also creative mode for accessing gui)
+        - set time
+        - teleport (multiple parameters for write aspects??)
+        - set gamemode
+        - set difficulty
+    - effects writer:
+        - particle effects: add string aspect input that works like particle command, or via multiple inputs
+    - block reader:
+        - on blockupdate (single boolean tick)
+        - crop status
+        - light level
+- Mod interactions
+    - OpenComputers
+        - Add FileSystem for read-only ID-network
 
 # 1.0.0
+- Advanced Logic Programmer & Live Logic Programmer (connected to network to immediately see the outcome) (combine?)
+- achievements
+- custom functions can be created+added via OC/CC?
