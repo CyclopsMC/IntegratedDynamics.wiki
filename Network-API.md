@@ -19,4 +19,12 @@ This is useful when the cable is the main block owner, and other parts could be 
 A `INetworkElement` is an element that can be added to a network, and receives events.
 
 # Part
-A part
+A `IPartContainer` capability can hold parts.
+A part is identified by `IPartType`'s with `IPartState`'s.
+`IPartType`'s are singletons for part type.
+`IPartState`'s are instantiations of parts, so multiple states can exist for each part.
+
+# Combined
+In Integrated Dynamics, these 4 levels come together.
+Cables have `IPathElement`, `ICable`, `INetworkCarrier`, `INetworkElementProvider` and `IPartContainer` capabilities.
+The `INetworkElementProvider` provides `PartNetworkElement` for each part that is available in the part container.
