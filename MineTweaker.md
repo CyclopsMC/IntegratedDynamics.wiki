@@ -17,4 +17,20 @@ mods.integrateddynamics.Squeezer.addRecipe(<minecraft:melon>, <minecraft:stick>,
 mods.integrateddynamics.Squeezer.removeRecipe(<minecraft:melon>, <minecraft:stick>, <liquid:water> * 100);
 // outputStack, outputFluid
 mods.integrateddynamics.Squeezer.removeRecipesWithOutput(<minecraft:leather>, null);
+
+// MechanicalDryingBasin
+// inputStack, inputFluid, outputStack, outputFluid, duration
+mods.integrateddynamics.MechanicalDryingBasin.addRecipe(<minecraft:melon>, <liquid:lava> * 100, <minecraft:stick>, <liquid:water> * 100, 10);
+// inputStack, inputFluid, outputStack, outputFluid, duration
+mods.integrateddynamics.MechanicalDryingBasin.removeRecipe(<minecraft:melon>, <liquid:lava> * 100, <minecraft:stick>, <liquid:water> * 100, 10);
+// outputStack, outputFluid
+mods.integrateddynamics.MechanicalDryingBasin.removeRecipesWithOutput(<minecraft:leather>, null);
+
+// MechanicalSqueezer
+// inputStack, outputStack, outputFluid, duration
+mods.integrateddynamics.MechanicalSqueezer.addRecipe(<minecraft:melon>, <minecraft:stick>, <liquid:water> * 100, 10);
+// inputStack, outputStack, outputFluid, duration
+mods.integrateddynamics.MechanicalSqueezer.removeRecipe(<minecraft:melon>, <minecraft:stick>, <liquid:water> * 100, 10);
+// outputStack, outputFluid
+mods.integrateddynamics.MechanicalSqueezer.removeRecipesWithOutput(<minecraft:leather>, null);
 ```
