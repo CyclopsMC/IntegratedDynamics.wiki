@@ -1,7 +1,7 @@
 As of version 0.7.0, this mod has out-of-the-box MineTweaker support for adding and removing Drying Basin and Squeezer recipes.
 Below you can find several examples showing all the functionality for handling the recipe registries.
 
-```
+```javascript
 // DryingBasin
 // inputStack, inputFluid, outputStack, outputFluid, duration
 mods.integrateddynamics.DryingBasin.addRecipe(<minecraft:melon>, <liquid:lava> * 100, <minecraft:stick>, <liquid:water> * 100, 10);
