@@ -1,5 +1,7 @@
 As of Minecraft 1.15, this mod introduces a couple of loot conditions and functions that can be reused.
 
+Examples can be found here: https://github.com/CyclopsMC/IntegratedDynamics/tree/master-1.15/src/main/resources/data/integrateddynamics/loot_tables/blocks
+
 # Loot Conditions
 
 ## Wrench
