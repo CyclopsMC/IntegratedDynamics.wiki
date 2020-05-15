@@ -13,11 +13,9 @@ More details for each recipe type can be found below.
 
 A JSON recipe with `"type": "integrateddynamics:drying_basin"`.
 
-Optional keys:
-* `fluid`: A fluid ingredient.
-* `item`: An item ingredient.
-
-Required keys:
+Keys:
+* `fluid`: _(optional)_ A fluid ingredient.
+* `item`: _(optional)_ An item ingredient.
 * `duration`: The number of ticks it takes to produce the output.
 * `result`:
   * `fluid`: A fluid output.
@@ -42,7 +40,7 @@ Examples:
 ```json
 {
   "type": "integrateddynamics:drying_basin",
-  "item: "integrateddynamics:hardened_blood",
+  "item": "integrateddynamics:hardened_blood",
   "fluid": {
     "fluid": "evilcraft:blood",
     "amount": 250
@@ -67,15 +65,13 @@ Examples:
 
 A JSON recipe with `"type": "integrateddynamics:squeezer"`.
 
-Optional keys:
-* `result`:
-  * `fluid`: A fluid ingredient.
-
-Required keys:
+Keys:
 * `item`: The item ingredient.
 * `result`:
-  * `items`: Items array with optional `chance`.
+  * `fluid`: _(optional)_ A fluid ingredient.
+  * `items`: Items array with output chances.
     * `item`: An item ingredient.
+    * `chance`: _(optional)_ A chance of output, defaults to 1
 
 Notes:
 * As output either `fluid` or at least one `items` value MUST be present.
