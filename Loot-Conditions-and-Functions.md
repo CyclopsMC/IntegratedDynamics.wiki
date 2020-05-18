@@ -6,7 +6,7 @@ Examples can be found here: https://github.com/CyclopsMC/IntegratedDynamics/tree
 
 ## Wrench
 
-The `integrateddynamics:match_wrench` condition enables checking whether or not a block was broken by a tool with the Wrench capability. This will therefore not only match with the Integrated Dynamics Wrench, but also wrenches from other mods (that implement this capability).
+The `integrateddynamics:match_wrench` condition enables checking whether or not a block was broken by a tool with the `forge:wrench` tag. This will therefore not only match with the Integrated Dynamics Wrench, but also wrenches from other mods (that implement have this tag).
 
 Example:
 ```json
