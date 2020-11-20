@@ -7,5 +7,6 @@ Conjunction |  | λxyz.&(xz)(yz)
 Disjunction |  | λxyz.\|(xz)(yz)
 Negation | B ! | λxy.!(xy)
 Pipe | C B | λxyz.y(xz)
+Pipe2 | | λwxyz.y(wz)(xz)
 Flip | C | λxyz.xzy
 Identity | I | λx.x
