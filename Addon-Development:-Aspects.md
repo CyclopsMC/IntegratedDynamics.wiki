@@ -41,7 +41,7 @@ More extensive examples can be found in [`Aspects`](https://github.com/CyclopsMC
 
 ## Class extension
 
-Alternatively, if you want to create a new aspect without the builder, you can reuse the [`AspectReadBase`](http://cyclopsmc.github.io/IntegratedDynamics/org/cyclops/integrateddynamics/part/aspect/read/AspectReadBase.html) and [`AspectWriteBase`](http://cyclopsmc.github.io/IntegratedDynamics/org/cyclops/integrateddynamics/part/aspect/write/AspectWriteBase.html) from Integrated Dynamics. In this case, your main mod class *MUST* extend from [`ModBase`](http://cyclopsmc.github.io/CyclopsCore/index.html?org/cyclops/cyclopscore/init/ModBase.html) and you must override `getMod` in your part type to refer to your mod instance.
+Alternatively, if you want to create a new aspect without the builder, you can reuse the [`AspectReadBase`](http://cyclopsmc.github.io/IntegratedDynamics/org/cyclops/integrateddynamics/part/aspect/read/AspectReadBase.html) and [`AspectWriteBase`](http://cyclopsmc.github.io/IntegratedDynamics/org/cyclops/integrateddynamics/part/aspect/write/AspectWriteBase.html) from Integrated Dynamics. In this case, your main mod class *MUST* extend from [`ModBase`](http://cyclopsmc.github.io/CyclopsCore/index.html?org/cyclops/cyclopscore/init/ModBase.html) and you must override `getMod` in your aspect type to refer to your mod instance.
 
 # Models and Localization
 
