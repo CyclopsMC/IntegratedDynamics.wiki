@@ -14,7 +14,7 @@ If you want to use this builder, your main mod class *MUST* extend from [`ModBas
 
 This builder also takes care of aspect registration.
 
-It is recommended to build your aspects part during Forge's `RegistryEvent.NewRegistry` event.
+It is recommended to build your aspects during Forge's `RegistryEvent.NewRegistry` event.
 
 The following shows an example of the builder usage:
 ```java
