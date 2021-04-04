@@ -1,4 +1,4 @@
-As of version 0.7.0, this mod has out-of-the-box MineTweaker support for adding and removing Drying Basin and Squeezer recipes.
+As of version 0.7.0 (not anymore since Minecraft 1.16.x, use [recipe JSON's](https://github.com/CyclopsMC/IntegratedDynamics/wiki/Recipe-JSON) instead), this mod has out-of-the-box MineTweaker support for adding and removing Drying Basin and Squeezer recipes.
 Below you can find several examples showing all the functionality for handling the recipe registries.
 
 ```javascript
