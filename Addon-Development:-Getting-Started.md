@@ -1,6 +1,6 @@
 This page gives basic instructions for developers on how to get started with writing an addon for Integrated Dynamics.
 
-# 1. Add dependency
+# 1. Add dependencies
 
 As a first step, include Integrated Dynamics, Cyclops Core, and Common Capabilities as dependencies into your `build.gradle` file:
 
@@ -25,7 +25,7 @@ dependencies {
 }
 ```
 
-# 2. Determine a version
+# 2. Determine versions
 
 The `${integrateddynamics_version}`, `${cyclopscore_version}`, and `${commoncapabilities_version}` is a variable that can refer to a `gradle.properties` file.
 If this file does not exist yet, create it in the same directory as your `build.gradle` file, which can look as follows:
