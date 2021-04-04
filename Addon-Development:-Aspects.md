@@ -14,14 +14,25 @@ If you want to use this builder, your main mod class *MUST* extend from [`ModBas
 
 This builder also takes care of aspect registration.
 
+It is recommended to build your aspects part during Forge's `RegistryEvent.NewRegistry` event.
+
 The following shows an example of the builder usage:
 ```java
-AspectBuilder
-  .forReadType(ValueTypes.BOOLEAN)
-  .byMod(IntegratedDynamics._instance)
-  .handle(dimPos -> dimPos.getWorld(true).getBlockState(dimPos.getBlockPos()).getBlock() != Blocks.AIR)
-  .handle(ValueTypeBoolean.ValueBoolean::of, "block")
-  .buildRead();
+@Mod(Reference.MOD_ID)
+public class MyMod {
+    public MyMod() {
+        FMLJavaModLoadingContext.get().getModEventBus().addListener(this::onRegistriesCreate);
+    }
+
+    public void onRegistriesCreate(RegistryEvent.NewRegistry event) {
+      AspectBuilder
+        .forReadType(ValueTypes.BOOLEAN)
+        .byMod(IntegratedDynamics._instance)
+        .handle(dimPos -> dimPos.getWorld(true).getBlockState(dimPos.getBlockPos()).getBlock() != Blocks.AIR)
+        .handle(ValueTypeBoolean.ValueBoolean::of, "block")
+        .buildRead();
+    }
+}
 ```
 
 The builder itself is immutable, which means that you can save and reuse intermediary builder results, in case you want to create multiple similar aspects.
