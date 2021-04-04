@@ -40,3 +40,8 @@ public class MyMod {
 The builder itself is immutable, which means that you can save and reuse intermediary builder results, in case you want to create multiple similar operators.
 
 More extensive examples can be found in [`Operators`](https://github.com/CyclopsMC/IntegratedDynamics/blob/master-1.16/src/main/java/org/cyclops/integrateddynamics/core/evaluate/operator/Operators.java). Reusable intermediary builders can be found in [`OperatorBuilders`](https://github.com/CyclopsMC/IntegratedDynamics/blob/master-1.16/src/main/java/org/cyclops/integrateddynamics/core/evaluate/OperatorBuilders.java).
+
+## Class extension
+
+
+Alternatively, if you want to create a new aspect without the builder, you can reuse the [`OperatorBase`](http://cyclopsmc.github.io/IntegratedDynamics/index.html?org/cyclops/integrateddynamics/core/evaluate/operator/OperatorBase.html) from Integrated Dynamics. In this case, your main mod class *MUST* extend from [`ModBase`](http://cyclopsmc.github.io/CyclopsCore/index.html?org/cyclops/cyclopscore/init/ModBase.html) and you must override `getMod` in your part type to refer to your mod instance.
