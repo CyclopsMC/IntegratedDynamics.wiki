@@ -10,7 +10,7 @@ Aspect types are like blocks in Minecraft. They are only created once, and do no
 ## Builder
 
 The easiest way to create a new aspect is by using the [`AspectBuilder`](http://cyclopsmc.github.io/IntegratedDynamics/index.html?org/cyclops/integrateddynamics/core/part/aspect/build/AspectBuilder.html).
-If you want to use this builder, your main mod class *MUST* extend from [`ModBase`](http://cyclopsmc.github.io/CyclopsCore/index.html?org/cyclops/cyclopscore/init/ModBase.html) and you must override `getMod` in your part type to refer to your mod instance.
+If you want to use this builder, your main mod class *MUST* extend from [`ModBase`](http://cyclopsmc.github.io/CyclopsCore/index.html?org/cyclops/cyclopscore/init/ModBase.html).
 
 This builder also takes care of aspect registration.
 
