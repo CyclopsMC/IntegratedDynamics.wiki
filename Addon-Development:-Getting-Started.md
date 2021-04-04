@@ -27,7 +27,7 @@ dependencies {
 
 # 2. Determine versions
 
-The `${integrateddynamics_version}`, `${cyclopscore_version}`, and `${commoncapabilities_version}` is a variable that can refer to a `gradle.properties` file.
+The `${integrateddynamics_version}`, `${cyclopscore_version}`, and `${commoncapabilities_version}` are variables that can refer to a `gradle.properties` file.
 If this file does not exist yet, create it in the same directory as your `build.gradle` file, which can look as follows:
 
 ```
