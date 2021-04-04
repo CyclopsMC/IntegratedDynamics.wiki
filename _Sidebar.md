@@ -1,11 +1,12 @@
 [[Home]]
 
 * For Modpack Creators
-    * [[Advancements|Advancements]]
-    * [[Loot Conditions and Functions|Loot-Conditions-and-Functions]]
-    * [[Recipe JSON|Recipe-JSON]]
+     * [[Advancements|Advancements]]
+     * [[Loot Conditions and Functions|Loot-Conditions-and-Functions]]
+     * [[Recipe JSON|Recipe-JSON]]
 * For Addon Developers
-   * [[Getting Started|Addon-Development:-Getting-Started]]
-   * [[Parts|Addon-Development:-Parts]]
-   * [[Aspects|Addon-Development:-Aspects]]
-   * [[Network API|Network-API]]
+    * [[Getting Started|Addon-Development:-Getting-Started]]
+    * [[Parts|Addon-Development:-Parts]]
+    * [[Aspects|Addon-Development:-Aspects]]
+    * [[Operators|Addon-Development:-Operators]]
+    * [[Network API|Network-API]]
