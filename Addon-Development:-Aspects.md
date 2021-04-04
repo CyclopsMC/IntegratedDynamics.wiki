@@ -1,0 +1,30 @@
+_Aspects_ in Integrated Dynamics are responsible for _reading_ values to a variable or _writing_ to an external process based on a variable's value.
+Aspects are mainly used in reader and writer parts.
+
+# Creation
+
+All aspects implement the [`IAspect`](http://cyclopsmc.github.io/IntegratedDynamics/index.html?org/cyclops/integrateddynamics/api/part/aspect/IAspect.html) interface, with [`IAspectRead`](http://cyclopsmc.github.io/IntegratedDynamics/org/cyclops/integrateddynamics/api/part/aspect/IAspectRead.html) and [`IAspectWrite`](http://cyclopsmc.github.io/IntegratedDynamics/org/cyclops/integrateddynamics/api/part/aspect/IAspectWrite.html) corresponding to respectively read and write aspects.
+
+Aspect types are like blocks in Minecraft. They are only created once, and do not keep state by themselves.
+
+## Builder
+
+The easiest way to create a new aspect is by using the [`AspectBuilder`](http://cyclopsmc.github.io/IntegratedDynamics/index.html?org/cyclops/integrateddynamics/core/part/aspect/build/AspectBuilder.html).
+If you want to use this builder, your main mod class *MUST* extend from [`ModBase`](http://cyclopsmc.github.io/CyclopsCore/index.html?org/cyclops/cyclopscore/init/ModBase.html) and you must override `getMod` in your part type to refer to your mod instance.
+
+The following shows an example of the builder usage:
+```java
+AspectBuilder
+  .forReadType(ValueTypes.BOOLEAN)
+  .handle(dimPos -> dimPos.getWorld(true).getBlockState(dimPos.getBlockPos()).getBlock() != Blocks.AIR)
+  .handle(ValueTypeBoolean.ValueBoolean::of, "block")
+  .buildRead();
+```
+
+The builder itself is immutable, which means that you can save and reuse intermediary builder results, in case you want to create multiple similar aspects.
+
+More extensive examples can be found in [`Aspects`](https://github.com/CyclopsMC/IntegratedDynamics/blob/master-1.16/src/main/java/org/cyclops/integrateddynamics/part/aspect/Aspects.java). Reusable intermediary builders can be found in [`AspectReadBuilders`](https://github.com/CyclopsMC/IntegratedDynamics/blob/master-1.16/src/main/java/org/cyclops/integrateddynamics/part/aspect/read/AspectReadBuilders.java) and [`AspectWriteBuilders`](https://github.com/CyclopsMC/IntegratedDynamics/blob/master-1.16/src/main/java/org/cyclops/integrateddynamics/part/aspect/write/AspectWriteBuilders.java).
+
+## Class extension
+
+Alternatively, if you want to create a new aspect without the builder, you can reuse the [`AspectReadBase`](http://cyclopsmc.github.io/IntegratedDynamics/org/cyclops/integrateddynamics/part/aspect/read/AspectReadBase.html) and [`AspectWriteBase`](http://cyclopsmc.github.io/IntegratedDynamics/org/cyclops/integrateddynamics/part/aspect/write/AspectWriteBase.html) from Integrated Dynamics. In this case, your main mod class *MUST* extend from [`ModBase`](http://cyclopsmc.github.io/CyclopsCore/index.html?org/cyclops/cyclopscore/init/ModBase.html) and you must override `getMod` in your part type to refer to your mod instance.
