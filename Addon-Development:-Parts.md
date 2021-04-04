@@ -39,7 +39,7 @@ It is recommended to register your part during Forge's `RegistryEvent.NewRegistr
 ```java
 @Mod(Reference.MOD_ID)
 public class MyMod {
-    public IntegratedTunnels() {
+    public MyMod() {
         FMLJavaModLoadingContext.get().getModEventBus().addListener(this::onRegistriesCreate);
     }
 
@@ -51,4 +51,57 @@ public class MyMod {
 }
 ```
 
-# Models
+# Models and Localization
+
+When extending from base implementations from `IPartType` such as `PartTypeReadBase`, `PartTypeAspects`, or `PartTypeBase`,
+then your assets must be structured as follows:
+
+## Model
+
+Each part must have their blockstate file defined at the path `assets/<mod-id>/blockstates/part_<part-name>.json`.
+This file must contain model variants for each facing.
+For example, the file `assets/integrateddynamics/blockstates/part_audio_reader.json` looks as follows:
+
+```json
+{
+  "variants": {
+    "facing=north": { "model": "integrateddynamics:block/part_audio_reader", "y": 180 },
+    "facing=east":  { "model": "integrateddynamics:block/part_audio_reader", "y": 270 },
+    "facing=south": { "model": "integrateddynamics:block/part_audio_reader"           },
+    "facing=west":  { "model": "integrateddynamics:block/part_audio_reader", "y": 90  },
+    "facing=up":    { "model": "integrateddynamics:block/part_audio_reader", "x": 90  },
+    "facing=down":  { "model": "integrateddynamics:block/part_audio_reader", "x": 270 }
+  }
+}
+```
+
+If you follow this blockstate format, then your part's model must exist at the path `assets/<mod-id>/models/block/part_<part-name>.json`.
+The corresponding item model for your part must exist at `assets/<mod-id>/models/item/part_<part-name>.json`.
+
+For example, `assets/integrateddynamics/models/block/part_audio_reader.json` looks as follows:
+```json
+{
+    "parent": "integrateddynamics:block/part_reader",
+    "textures": {
+        "back": "integrateddynamics:part/audio_reader_back",
+        "front": "integrateddynamics:part/audio_reader_front"
+    }
+}
+```
+
+And `assets/integrateddynamics/models/item/part_audio_reader.json` can look as follows:
+
+```json
+{
+  "parent": "integrateddynamics:block/part_audio_reader"
+}
+```
+
+## Localization
+
+Your language file must contain your part name as `parttype.<mod-id>.<part-name>`.
+
+For example:
+```json
+"parttype.integrateddynamics.audio_reader": "Audio Reader",
+```
