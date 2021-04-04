@@ -51,6 +51,8 @@ public class MyMod {
 }
 ```
 
+More part type examples can be found [here](https://github.com/CyclopsMC/IntegratedDynamics/tree/master-1.16/src/main/java/org/cyclops/integrateddynamics/part).
+
 # Models and Localization
 
 When extending from base implementations from `IPartType` such as `PartTypeReadBase`, `PartTypeAspects`, or `PartTypeBase`,
