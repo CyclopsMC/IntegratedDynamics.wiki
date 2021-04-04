@@ -43,5 +43,13 @@ More extensive examples can be found in [`Operators`](https://github.com/Cyclops
 
 ## Class extension
 
-
 Alternatively, if you want to create a new aspect without the builder, you can reuse the [`OperatorBase`](http://cyclopsmc.github.io/IntegratedDynamics/index.html?org/cyclops/integrateddynamics/core/evaluate/operator/OperatorBase.html) from Integrated Dynamics. In this case, your main mod class *MUST* extend from [`ModBase`](http://cyclopsmc.github.io/CyclopsCore/index.html?org/cyclops/cyclopscore/init/ModBase.html) and you must override `getMod` in your part type to refer to your mod instance.
+
+# Localization
+
+When using the `OperatorBuilder`, your language file must contain your part name as `operator.<mod-id>.<operator-name>`.
+
+For example:
+```json
+"operator.integrateddynamics.addition": "Addition",
+```
