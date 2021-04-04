@@ -12,6 +12,8 @@ Aspect types are like blocks in Minecraft. They are only created once, and do no
 The easiest way to create a new aspect is by using the [`AspectBuilder`](http://cyclopsmc.github.io/IntegratedDynamics/index.html?org/cyclops/integrateddynamics/core/part/aspect/build/AspectBuilder.html).
 If you want to use this builder, your main mod class *MUST* extend from [`ModBase`](http://cyclopsmc.github.io/CyclopsCore/index.html?org/cyclops/cyclopscore/init/ModBase.html) and you must override `getMod` in your part type to refer to your mod instance.
 
+This builder also takes care of aspect registration.
+
 The following shows an example of the builder usage:
 ```java
 AspectBuilder
@@ -29,3 +31,30 @@ More extensive examples can be found in [`Aspects`](https://github.com/CyclopsMC
 ## Class extension
 
 Alternatively, if you want to create a new aspect without the builder, you can reuse the [`AspectReadBase`](http://cyclopsmc.github.io/IntegratedDynamics/org/cyclops/integrateddynamics/part/aspect/read/AspectReadBase.html) and [`AspectWriteBase`](http://cyclopsmc.github.io/IntegratedDynamics/org/cyclops/integrateddynamics/part/aspect/write/AspectWriteBase.html) from Integrated Dynamics. In this case, your main mod class *MUST* extend from [`ModBase`](http://cyclopsmc.github.io/CyclopsCore/index.html?org/cyclops/cyclopscore/init/ModBase.html) and you must override `getMod` in your part type to refer to your mod instance.
+
+# Models and Localization
+
+When using the `AspectBuilder`, your assets must be structured as follows:
+
+## Model
+
+Each aspect must have a variable item overlay model defined at the path `assets/<mod-id>/models/assets/<read-or-write>/<value-name>/<aspect-name>.json`.
+
+In the case of the aspect we built in the example above, the file `assets/integrateddynamics/models/assets/read/boolean/block.json` could contain the following:
+```json
+{
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "integrateddynamics:aspect/read/boolean/block/block"
+  }
+}
+```
+
+## Localization
+
+Your language file must contain your part name as `aspect.<mod-id>.<read-or-write>.<value-name>.<aspect-name>`.
+
+For example:
+```json
+"aspect.integrateddynamics.read.boolean.block": "Has Block",
+```
