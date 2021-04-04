@@ -9,4 +9,5 @@
     * [[Parts|Addon-Development:-Parts]]
     * [[Aspects|Addon-Development:-Aspects]]
     * [[Operators|Addon-Development:-Operators]]
+    * [[Value Types|Addon-Development:-Value-Types]]
     * [[Network API|Network-API]]
