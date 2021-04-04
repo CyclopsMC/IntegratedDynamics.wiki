@@ -16,6 +16,7 @@ The following shows an example of the builder usage:
 ```java
 AspectBuilder
   .forReadType(ValueTypes.BOOLEAN)
+  .byMod(IntegratedDynamics._instance)
   .handle(dimPos -> dimPos.getWorld(true).getBlockState(dimPos.getBlockPos()).getBlock() != Blocks.AIR)
   .handle(ValueTypeBoolean.ValueBoolean::of, "block")
   .buildRead();
