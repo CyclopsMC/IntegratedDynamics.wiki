@@ -8,7 +8,11 @@ As a first step, include Integrated Dynamics, Cyclops Core, and Common Capabilit
 repositories {
     maven {
         name "Cyclops Repo"
-        url "https://oss.jfrog.org/artifactory/simple/libs-release/"
+        url "https://maven.pkg.github.com/CyclopsMC/packages"
+        credentials {
+            username = project.findProperty("gpr.user") ?: System.getenv("USERNAME")
+            password = project.findProperty("gpr.key") ?: System.getenv("TOKEN")
+        }
     }
 }
 
@@ -24,6 +28,8 @@ dependencies {
     }
 }
 ```
+
+This requires a [GitHub personal access token](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-gradle-registry).
 
 # 2. Determine versions
 
