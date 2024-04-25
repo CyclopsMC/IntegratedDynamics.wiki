@@ -77,7 +77,11 @@ dependencies {
 }
 ```
 
-This requires a [GitHub personal access token](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-gradle-registry).
+This requires a [GitHub personal access token](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-gradle-registry), which must be added to `~/.gradle/gradle.properties`:
+```
+gpr.user=...
+gpr.key=...
+```
 
 ## 2. Determine versions
 
