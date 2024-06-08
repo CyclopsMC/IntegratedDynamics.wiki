@@ -35,8 +35,8 @@ Example:
     "criteria_0": {
       "trigger": "integrateddynamics:part_reader_aspect",
       "conditions": {
-        "parttype": "redstone_reader",
-        "aspect": "aspect.aspects.integrateddynamics.read.integer.redstone.value.name"
+        "part_type": "integrateddynamics:redstone_reader",
+        "aspect": "integrateddynamics:read_integer_redstone_value"
       }
     }
   }
@@ -56,10 +56,10 @@ Example:
     "criteria_0": {
       "trigger": "integrateddynamics:part_variable_driven",
       "conditions": {
-        "parttype": "display_panel",
+        "part_type": "integrateddynamics:display_panel",
         "variable": {
           "type": "aspect",
-          "aspect": "aspect.aspects.integrateddynamics.read.integer.redstone.value.name"
+          "aspect": "integrateddynamics:read_integer_redstone_value"
         }
       }
     }
@@ -71,8 +71,12 @@ Variable predicates can declare the value type and value, as follows:
 ```
 ...
         "variable": {
-          "valuetype": "valuetype.valuetypes.integrateddynamics.integer.name",
-          "value": "10"
+          "type": "value_type",
+          "value": {
+            "type": "serialized",
+            "value_type": "integrateddynamics:integer",
+            "value": "{Primitive:15}"
+          }
         }
 ...
 ```
@@ -80,17 +84,19 @@ Variable predicates can declare the value type and value, as follows:
 Some value types can have more complex values, such as the following:
 ```
 ...
-          "valuetype": "valuetype.valuetypes.integrateddynamics.itemstack.name",
+          "type": "value_type",
           "value": {
+            "type": "itemstack",
             "item": "minecraft:stone_pickaxe"
           }
 ...
 ```
 ```
 ...
-          "valuetype": "valuetype.valuetypes.integrateddynamics.entity.name",
+          "type": "value_type",
           "value": {
-            "entity_class": "net.minecraft.entity.monster.EntityCreeper"
+            "type": "entity",
+            "entity": "minecraft:creeper"
           }
 ...
 ```
@@ -103,7 +109,7 @@ A variable that was created from a writer part's aspect.
 ...
         "variable": {
           "type": "aspect",
-          "aspect": "aspect.aspects.integrateddynamics.read.integer.redstone.value.name"
+          "aspect": "integrateddynamics:read_integer_redstone_value"
         }
 ...
 ```
@@ -114,15 +120,23 @@ A variable that contains an operator value.
 ...
         "variable": {
           "type": "operator",
-          "operator": "operator.operators.integrateddynamics.arithmetic.addition.name",
+          "operator": "integrateddynamics:arithmetic_addition",
           "input": {
             "0": {
-              "valuetype": "valuetype.valuetypes.integrateddynamics.integer.name",
-              "value": "1"
+              "type": "value_type",
+              "value": {
+                "type": "serialized",
+                "value_type": "integrateddynamics:integer",
+                "value": "{Primitive:1}"
+              }
             },
             "1": {
-              "valuetype": "valuetype.valuetypes.integrateddynamics.integer.name",
-              "value": "2"
+              "type": "value_type",
+              "value": {
+                "type": "serialized",
+                "value_type": "integrateddynamics:integer",
+                "value": "{Primitive:2}"
+              }
             }
           }
         }
@@ -134,7 +148,7 @@ A variable that contains a raw value.
 ```
 ...
         "variable": {
-          "type": "valuetype"
+          "type": "value_type"
         }
 ...
 ```
@@ -152,13 +166,16 @@ Example:
     "criteria_0": {
       "trigger": "integrateddynamics:part_writer_aspect",
       "conditions": {
-        "parttype": "redstone_writer",
-        "aspect": "aspect.aspects.integrateddynamics.write.integer.redstone.name",
+        "part_type": "integrateddynamics:redstone_writer",
+        "aspect": "integrateddynamics:write_integer_redstone",
         "variable": {
           "type": "aspect",
-          "aspect": "aspect.aspects.integrateddynamics.read.integer.redstone.value.name",
-          "valuetype": "valuetype.valuetypes.integrateddynamics.integer.name",
-          "value": "15"
+          "aspect": "integrateddynamics:read_integer_redstone_value",
+          "value": {
+            "type": "serialized",
+            "value_type": "integrateddynamics:integer",
+            "value": "{Primitive:15}"
+          }
         }
       }
     }
@@ -181,8 +198,8 @@ Example:
       "conditions": {
         "block": "integrateddynamics:logic_programmer",
         "variable_facade": {
-          "type": "valuetype",
-          "valuetype": "valuetype.valuetypes.integrateddynamics.integer.name"
+          "type": "value_type",
+          "value_type": "integrateddynamics:integer"
         }
       }
     }
