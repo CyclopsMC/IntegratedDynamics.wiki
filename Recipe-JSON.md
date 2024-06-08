@@ -5,7 +5,7 @@ The following recipe types are available:
 * `integrateddynamics:mechanical_drying_basin`
 * `integrateddynamics:mechanical_squeezer`
 
-Examples can be found in https://github.com/CyclopsMC/IntegratedDynamics/tree/master-1.15/src/main/resources/data/integrateddynamics/recipes
+Examples can be found in https://github.com/CyclopsMC/IntegratedDynamics/tree/master-1.20/src/main/resources/data/integrateddynamics/recipes
 
 More details for each recipe type can be found below.
 
@@ -14,25 +14,27 @@ More details for each recipe type can be found below.
 A JSON recipe with `"type": "integrateddynamics:drying_basin"`.
 
 Keys:
-* `fluid`: _(optional)_ A fluid ingredient.
-* `item`: _(optional)_ An item ingredient.
+* `input_fluid`: _(optional)_ A fluid ingredient.
+* `input_item`: _(optional)_ An item ingredient.
 * `duration`: The number of ticks it takes to produce the output.
-* `result`:
-  * `fluid`: A fluid output.
-  * `item`: An item output.
+* `output_fluid`: A fluid output.
+* `output_item`: An item output.
 
 Notes:
 * As input, either `fluid` or `item` MUST be present.
 * As output either `fluid` or `item` MUST be present.
-* `fluid` can only occur in either input or output, not both.
+* Fluid can only occur in either input or output, not both.
 
 Examples: 
 ```json
 {
   "type": "integrateddynamics:drying_basin",
-  "fluid": "integrateddynamics:liquid_chorus",
+  "input_fluid": {
+    "FluidName": "integrateddynamics:liquid_chorus",
+    "Amount": 1000
+  },
   "duration": 300,
-  "result": {
+  "output_item": {
     "item": "integrateddynamics:crystalized_chorus_block"
   }
 }
@@ -40,21 +42,17 @@ Examples:
 ```json
 {
   "type": "integrateddynamics:drying_basin",
-  "item": "integrateddynamics:hardened_blood",
-  "fluid": {
-    "fluid": "evilcraft:blood",
-    "amount": 250
+  "input_fluid": {
+    "FluidName": "evilcraft:blood",
+    "Amount": 1000
   },
   "duration": 400,
-  "result": {
-    "item": {
-      "item": "integrateddynamics:hardened_blood",
-      "count": 4
-    }
+  "output_item": {
+    "item": "evilcraft:hardened_blood"
   },
-  "conditions": [
+  "neoforge:conditions": [
     {
-      "type": "forge:mod_loaded",
+      "type": "neoforge:mod_loaded",
       "modid": "evilcraft"
     }
   ]
@@ -66,12 +64,11 @@ Examples:
 A JSON recipe with `"type": "integrateddynamics:squeezer"`.
 
 Keys:
-* `item`: The item ingredient.
-* `result`:
-  * `fluid`: _(optional)_ A fluid ingredient.
-  * `items`: Items array with output chances.
-    * `item`: An item ingredient.
-    * `chance`: _(optional)_ A chance of output, defaults to 1
+* `input_item`: The item ingredient.
+* `output_fluid`: _(optional)_ A fluid ingredient.
+* `output_items`: Items array with output chances.
+  * `item` or `tag`: An item or tag ingredient.
+  * `chance`: _(optional)_ A chance of output, defaults to 1
 
 Notes:
 * As output either `fluid` or at least one `items` value MUST be present.
@@ -80,46 +77,40 @@ Examples:
 ```json
 {
   "type": "integrateddynamics:squeezer",
-  "item": "minecraft:popped_chorus_fruit",
-  "result": {
-    "fluid": {
-      "fluid": "integrateddynamics:liquid_chorus",
-      "amount": 125
-    }
+  "input_item": {
+    "item": "integrateddynamics:proto_chorus"
+  },
+  "output_fluid": {
+    "FluidName": "integrateddynamics:liquid_chorus",
+    "Amount": 125
   }
 }
 ```
 ```json
 {
   "type": "integrateddynamics:squeezer",
-  "item": {
-    "item": "evilcraft:undead_log",
-    "count": 4
+  "input_item": "evilcraft:undead_log",
+  "output_fluid": {
+    "FluidName": "evilcraft:blood",
+    "Amount": 100
   },
-  "result": {
-    "fluid": {
-      "fluid": "evilcraft:blood",
-      "amount": 100
-    },
-    "items": [
-      {
-        "item": "evilcraft:undead_log",
-      },
-      {
-        "item": {
-          "item": "evilcraft:undead_log",
-          "count": 4
-        },
-      },
-      {
-        "tag": "forge:dusts/gold",
-        "chance": 0.75
-      }
-    ]
-  },
-  "conditions": [
+  "output_items": [
     {
-      "type": "forge:mod_loaded",
+      "tag": {
+        "tag": "forge:raw_materials/gold",
+        "count": 2
+      }
+    },
+    {
+      "tag": {
+        "tag": "forge:raw_materials/gold"
+      },
+      "chance": 0.75
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
       "modid": "evilcraft"
     }
   ]
@@ -131,47 +122,45 @@ Examples:
 A JSON recipe with `"type": "integrateddynamics:mechanical_drying_basin"`.
 
 Keys:
-* `fluid`: _(optional)_ A fluid ingredient.
-* `item`: _(optional)_ An item ingredient.
+* `input_fluid`: _(optional)_ A fluid ingredient.
+* `input_item`: _(optional)_ An item ingredient.
 * `duration`: The number of ticks it takes to produce the output.
-* `result`:
-  * `fluid`: A fluid output.
-  * `item`: An item output.
+* `output_fluid`: A fluid output.
+* `output_item`: An item output.
 
 Notes:
 * As input, either `fluid` or `item` MUST be present.
 * As output either `fluid` or `item` MUST be present.
-* `fluid` can only occur in either input or output, not both.
+* Fluid can only occur in either input or output, not both.
 
 Examples: 
 ```json
 {
   "type": "integrateddynamics:mechanical_drying_basin",
-  "fluid": "integrateddynamics:liquid_chorus",
-  "duration": 300,
-  "result": {
-    "item": "integrateddynamics:crystalized_chorus_block"
+  "input_fluid": {
+    "FluidName": "integrateddynamics:menril_resin",
+    "Amount": 1000
+  },
+  "duration": 15,
+  "output_item": {
+    "item": "integrateddynamics:crystalized_menril_block"
   }
 }
 ```
 ```json
 {
   "type": "integrateddynamics:mechanical_drying_basin",
-  "item": "integrateddynamics:hardened_blood",
-  "fluid": {
-    "fluid": "evilcraft:blood",
-    "amount": 250
+  "input_fluid": {
+    "FluidName": "evilcraft:blood",
+    "Amount": 1000
   },
-  "duration": 400,
-  "result": {
-    "item": {
-      "item": "integrateddynamics:hardened_blood",
-      "count": 4
-    }
+  "duration": 40,
+  "output_item": {
+    "item": "evilcraft:hardened_blood"
   },
-  "conditions": [
+  "neoforge:conditions": [
     {
-      "type": "forge:mod_loaded",
+      "type": "neoforge:mod_loaded",
       "modid": "evilcraft"
     }
   ]
@@ -183,63 +172,81 @@ Examples:
 A JSON recipe with `"type": "integrateddynamics:mechanical_squeezer"`.
 
 Keys:
-* `item`: The item ingredient.
+* `input_item`: The item ingredient.
 * `duration`: The number of ticks it takes to produce the output.
-* `result`:
-  * `fluid`: _(optional)_ A fluid ingredient.
-  * `items`: Items array with output chances.
-    * `item`: An item ingredient.
-    * `chance`: _(optional)_ A chance of output, defaults to 1
+* `output_fluid`: _(optional)_ A fluid ingredient.
+* `output_items`: Items array with output chances.
+  * `item` or `tag`: An item or tag ingredient.
+  * `chance`: _(optional)_ A chance of output, defaults to 1
 
 Notes:
 * As output either `fluid` or at least one `items` value MUST be present.
+
 
 Examples: 
 ```json
 {
   "type": "integrateddynamics:mechanical_squeezer",
-  "item": "minecraft:popped_chorus_fruit",
-  "duration": 100,
-  "result": {
-    "fluid": {
-      "fluid": "integrateddynamics:liquid_chorus",
-      "amount": 125
+  "input_item": {
+    "item": "integrateddynamics:proto_chorus"
+  },
+  "output_fluid": {
+    "FluidName": "integrateddynamics:liquid_chorus",
+    "Amount": 125
+  },
+  "output_items": [
+    {
+      "item": {
+        "item": "integrateddynamics:crystalized_chorus_chunk"
+      },
+      "chance": 0.5
+    },
+    {
+      "item": {
+        "item": "integrateddynamics:crystalized_chorus_chunk"
+      },
+      "chance": 0.5
     }
-  }
+  ],
+  "duration": 15
 }
 ```
 ```json
 {
   "type": "integrateddynamics:mechanical_squeezer",
-  "item": {
-    "item": "evilcraft:undead_log",
-    "count": 4
+  "input_item": {
+    "item": "evilcraft:undead_log"
   },
-  "duration": 100,
-  "result": {
-    "fluid": {
-      "fluid": "evilcraft:blood",
-      "amount": 100
-    },
-    "items": [
-      {
-        "item": "evilcraft:undead_log",
-      },
-      {
-        "item": {
-          "item": "evilcraft:undead_log",
-          "count": 4
-        },
-      },
-      {
-        "tag": "forge:dusts/gold",
-        "chance": 0.75
-      }
-    ]
+  "output_fluid": {
+    "FluidName": "evilcraft:blood",
+    "Amount": 100
   },
-  "conditions": [
+  "output_items": [
     {
-      "type": "forge:mod_loaded",
+      "tag": {
+        "tag": "forge:raw_materials/gold",
+        "count": 3
+      }
+    },
+    {
+      "tag": {
+        "tag": "forge:raw_materials/gold",
+        "count": 2
+      },
+      "chance": 0.5
+    },
+    {
+      "tag": {
+        "tag": "forge:raw_materials/gold",
+        "count": 2
+      },
+      "chance": 0.5
+    }
+  ],
+  "duration": 25,
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
       "modid": "evilcraft"
     }
   ]
