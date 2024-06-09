@@ -87,7 +87,9 @@ Some value types can have more complex values, such as the following:
           "type": "value_type",
           "value": {
             "type": "itemstack",
-            "item": "minecraft:stone_pickaxe"
+            "item": {
+              "item": "minecraft:stone_pickaxe"
+            }
           }
 ...
 ```
